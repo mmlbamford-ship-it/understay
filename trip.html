@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Understay — A trip shared with you</title>
+<meta name="description" content="A trip shared from the Understay app.">
+<meta property="og:title" content="Understay — A trip shared with you">
+<meta property="og:description" content="A trip shared from the Understay app.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="media/border-poster.jpg">
+<meta name="theme-color" content="#020814">
+<link rel="icon" type="image/svg+xml" href="media/icon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+  <a class="logo" href="index.html"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F63E0"/><stop offset=".5" stop-color="#12348C"/><stop offset="1" stop-color="#050D24"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="24" fill="url(#lg)"/><circle cx="50" cy="50" r="31" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="7"/><path d="M50 19 A31 31 0 1 1 20.87 60.6" fill="none" stroke="#E3C06A" stroke-width="7" stroke-linecap="round"/><path d="M39.5 37 V51.5 A10.5 10.5 0 0 0 60.5 51.5 V37" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/></svg>Understay</a>
+  <nav><a href="index.html#proof">Proof</a><a href="index.html#how">How it works</a><a href="index.html#calc">Calculator</a><a href="index.html#pricing">Pricing</a><a href="support.html" class="keep">Support</a><span class="pill solid">Coming soon · iPhone</span></nav>
+</div></header>
+<main class="doc">
+  <p class="sub">A trip shared with you</p>
+  <h1 id="t-title">Shared trip</h1>
+  <p id="t-dates" style="font-size:1.15rem"></p>
+  <div id="t-ok" hidden>
+    <p><a class="btn" id="t-open" href="#">Open in Understay</a></p>
+    <p class="mut small">Opens the app and offers to add this trip to your record. Nothing is added until you confirm it.</p>
+    <h2>Don't have Understay yet?</h2>
+    <p>Understay counts your Schengen 90 days in every 180 and keeps the proof of each border crossing. Counting is free.</p>
+    <p><a class="btn" href="index.html">See what Understay does</a></p>
+    <p class="mut small">After installing the app, come back to the message and tap the link again to add the trip.</p>
+  </div>
+  <div id="t-bad" hidden>
+    <p>This link doesn't contain a trip we can read. Ask the sender to share it again from Understay.</p>
+    <p><a class="btn" href="index.html">Go to Understay</a></p>
+  </div>
+  <p class="mut small" style="margin-top:28px">The trip details are inside the link itself. This page does not store them or send them anywhere.</p>
+</main>
+<script>
+(function () {
+  var p = new URLSearchParams((location.hash || '').slice(1) || location.search.slice(1));
+  var c = (p.get('c') || '').toUpperCase(), a = p.get('a') || '', d = p.get('d') || '';
+  var ok = function (s) { return /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s + 'T12:00:00Z')); };
+  if (!/^[A-Z]{2}$/.test(c) || !ok(a) || (d && (!ok(d) || d < a))) { document.getElementById('t-bad').hidden = false; return; }
+  var name = c;
+  try { name = new Intl.DisplayNames(['en'], { type: 'region' }).of(c) || c; } catch (e) {}
+  var fmt = function (s) { return new Date(s + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
+  document.getElementById('t-title').textContent = 'Trip to ' + name;
+  var days = d ? Math.round((Date.parse(d + 'T12:00:00Z') - Date.parse(a + 'T12:00:00Z')) / 864e5) + 1 : 0;
+  document.getElementById('t-dates').textContent = d ? fmt(a) + ' to ' + fmt(d) + ' · ' + days + (days === 1 ? ' day' : ' days') : 'From ' + fmt(a);
+  document.getElementById('t-open').href = 'understay://trip?c=' + c + '&a=' + a + (d ? '&d=' + d : '');
+  document.getElementById('t-ok').hidden = false;
+})();
+</script>
+<footer class="site"><div class="wrap">
+  <div class="cols"><a class="logo" href="index.html" style="font-size:1rem">Understay</a>
+    <a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="legal.html">Legal notice (Impressum)</a></div>
+  <p>Understay is a record-keeping tool. It does not give immigration, legal or tax advice, it does not send anything to any authority, and it is not affiliated with, endorsed by or approved by the European Union, eu-LISA, HM Revenue &amp; Customs or any border or tax authority. Rules change and depend on your circumstances; please check the official sources or a qualified adviser.</p>
+  <p>© 2026 Mark Bamford. Apple, the Apple logo, iPhone, iCloud and App Store are trademarks of Apple Inc.</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5265272R3L.com.mark.Understay"],
+        "components": [
+          { "/": "/trip" },
+          { "/": "/trip.html" }
+        ]
+      }
+    ]
+  }
+}
